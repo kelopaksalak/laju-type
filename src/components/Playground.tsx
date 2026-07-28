@@ -306,7 +306,7 @@ export default function Playground() {
     }
 
     return (
-      <span key={index} className="mr-3">
+      <span key={index} className="mr-4">
         {chars.map((c, i) => (
           <span key={i} className={c.className}>{c.char}</span>
         ))}
@@ -333,51 +333,51 @@ export default function Playground() {
       ref={containerRef}
       tabIndex={0}
       onKeyDown={handleKeyDown}
-      className={`min-h-screen ${theme.bg} ${theme.text} font-mono flex flex-col items-center justify-start pt-20 p-8 outline-none select-none cursor-text transition-colors duration-300`}
+      className={`min-h-screen ${theme.bg} ${theme.text} font-mono flex flex-col items-center justify-start pt-24 p-8 outline-none select-none cursor-text transition-colors duration-300`}
     >
-      <div className={`text-[30px] tracking-[0.4em] uppercase mb-10 ${theme.dim} transition-colors duration-300`}>
+      <div className={`text-[45px] tracking-[0.4em] uppercase mb-12 ${theme.dim} transition-colors duration-300`}>
         laju-type (en)
       </div>
 
-      <div className={`${theme.muted} text-sm tabular-nums mb-6 transition-colors duration-300`}>
+      <div className={`${theme.muted} text-lg tabular-nums mb-6 transition-colors duration-300`}>
         {String(Math.floor(timeLeft / 60)).padStart(2, '0')}:{String(timeLeft % 60).padStart(2, '0')}
       </div>
 
       {status === 'idle' && (
         <>
-          <div className="flex gap-6 mb-6">
+          <div className="flex gap-8 mb-6">
             <button
               onClick={() => { setMode('timed'); setTimeLeft(duration); }}
-              className={`text-xs uppercase tracking-widest transition-colors ${mode === 'timed' ? theme.text : theme.untyped}`}
+              className={`text-sm uppercase tracking-widest transition-colors ${mode === 'timed' ? theme.text : theme.untyped}`}
             >
               timed
             </button>
             <button
               onClick={() => { setMode('errors'); setTimeLeft(120); }}
-              className={`text-xs uppercase tracking-widest transition-colors ${mode === 'errors' ? theme.text : theme.untyped}`}
+              className={`text-sm uppercase tracking-widest transition-colors ${mode === 'errors' ? theme.text : theme.untyped}`}
             >
               errors
             </button>
           </div>
           {mode === 'timed' ? (
-            <div className="flex gap-4 mb-8">
+            <div className="flex gap-6 mb-8">
               {TIME_OPTIONS.map(t => (
                 <button
                   key={t}
                   onClick={() => changeDuration(t)}
-                  className={`text-xs transition-colors ${t === duration ? theme.text : theme.untyped}`}
+                  className={`text-sm transition-colors ${t === duration ? theme.text : theme.untyped}`}
                 >
                   {t}
                 </button>
               ))}
             </div>
           ) : (
-            <div className="flex gap-4 mb-8">
+            <div className="flex gap-6 mb-8">
               {ERROR_LEVELS.map((l, i) => (
                 <button
                   key={l.id}
                   onClick={() => changeErrorLevel(i)}
-                  className={`text-xs transition-colors ${i === errorLevel ? theme.text : theme.untyped}`}
+                  className={`text-sm transition-colors ${i === errorLevel ? theme.text : theme.untyped}`}
                 >
                   {l.label}
                 </button>
@@ -389,24 +389,24 @@ export default function Playground() {
       {status !== 'idle' && <div className="mb-8" />}
 
       {status !== 'finished' ? (
-        <div className="max-w-3xl w-full px-4 mb-8">
+        <div className="max-w-5xl w-full px-4 mb-8">
           {rows.map((row, ri) => (
-            <div key={ri} className="flex justify-center text-2xl leading-[2.5]">
+            <div key={ri} className="flex justify-center text-4xl leading-[2.5]">
               {row.map(({ word, index }) => renderWord(word, index))}
             </div>
           ))}
         </div>
       ) : (
         <div className="text-center mb-8">
-          <div className={`text-7xl font-light ${theme.accent} mb-1 transition-colors duration-300`}>{wpm}</div>
-          <div className={`${theme.muted} text-xs mb-6 transition-colors duration-300`}>wpm</div>
-          <div className={`${theme.subtle} text-xs transition-colors duration-300`}>{accuracy}% accuracy</div>
+          <div className={`text-[110px] font-light ${theme.accent} mb-1 transition-colors duration-300`}>{wpm}</div>
+          <div className={`${theme.muted} text-sm mb-6 transition-colors duration-300`}>wpm</div>
+          <div className={`${theme.subtle} text-sm transition-colors duration-300`}>{accuracy}% accuracy</div>
           {mode === 'errors' && (
-            <div className={`${theme.muted} text-xs mt-2 transition-colors duration-300`}>{currentLevel.label} · {wrongWords}/{currentLevel.maxErrors} wrong</div>
+            <div className={`${theme.muted} text-sm mt-2 transition-colors duration-300`}>{currentLevel.label} · {wrongWords}/{currentLevel.maxErrors} wrong</div>
           )}
           <button
             onClick={restart}
-            className={`mt-8 ${theme.muted} ${theme.hover} transition-colors text-xs`}
+            className={`mt-8 ${theme.muted} ${theme.hover} transition-colors text-sm`}
           >
             again
           </button>
@@ -414,35 +414,35 @@ export default function Playground() {
       )}
 
       {status === 'idle' && (
-        <div className={`${theme.untyped} text-xs`}>type to begin · tab to reset</div>
+        <div className={`${theme.untyped} text-sm`}>type to begin · tab to reset</div>
       )}
       {status === 'running' && mode === 'timed' && (
-        <div className={`${theme.dim} text-xs`}>tab to reset</div>
+        <div className={`${theme.dim} text-sm`}>tab to reset</div>
       )}
       {status === 'running' && mode === 'errors' && (
-        <div className={`${theme.dim} text-xs`}>
+        <div className={`${theme.dim} text-sm`}>
           <span className={`${theme.subtle} mr-4`}>{currentLevel.maxErrors - wrongWords} words left</span>
           tab to reset
         </div>
       )}
 
-      <div className="fixed left-6 top-1/2 -translate-y-1/2 flex flex-col gap-6">
+      <div className="fixed left-8 top-1/2 -translate-y-1/2 flex flex-col gap-8">
         <button onClick={() => navigate('/')} className="group flex items-center gap-3 text-left">
-          <span className={`w-3 h-3 rounded-full transition-all duration-300 scale-125 ring-1 ring-white/30 group-hover:scale-150 group-hover:ring-2 group-active:scale-75 ${theme.accent}`} />
-          <span className={`max-lg:hidden lg:block text-[11px] uppercase tracking-widest leading-none transition-all duration-300 group-hover:tracking-[0.15em] group-active:tracking-normal ${theme.accent}`}>english</span>
+          <span className={`w-4 h-4 rounded-full transition-all duration-300 scale-125 ring-1 ring-white/30 group-hover:scale-150 group-hover:ring-2 group-active:scale-75 ${theme.accent}`} />
+          <span className={`max-lg:hidden lg:block text-[16px] uppercase tracking-widest leading-none transition-all duration-300 group-hover:tracking-[0.15em] group-active:tracking-normal ${theme.accent}`}>english</span>
         </button>
         <button onClick={() => navigate('/bahasa')} className="group flex items-center gap-3 text-left">
-          <span className={`w-3 h-3 rounded-full transition-all duration-300 opacity-40 group-hover:opacity-100 group-hover:scale-150 group-active:scale-75 ${theme.dot}`} />
-          <span className={`max-lg:hidden lg:block text-[11px] uppercase tracking-widest leading-none transition-all duration-300 group-hover:opacity-100 group-hover:tracking-[0.15em] group-active:tracking-normal ${theme.muted}`}>bahasa</span>
+          <span className={`w-4 h-4 rounded-full transition-all duration-300 opacity-40 group-hover:opacity-100 group-hover:scale-150 group-active:scale-75 ${theme.dot}`} />
+          <span className={`max-lg:hidden lg:block text-[16px] uppercase tracking-widest leading-none transition-all duration-300 group-hover:opacity-100 group-hover:tracking-[0.15em] group-active:tracking-normal ${theme.muted}`}>bahasa</span>
         </button>
       </div>
 
-      <div className="fixed bottom-6 flex gap-3">
+      <div className="fixed bottom-8 flex gap-4">
         {THEMES.map((t, i) => (
           <button
             key={t.name}
             onClick={() => changeTheme(i)}
-            className={`w-2.5 h-2.5 rounded-full ${t.dot} transition-all duration-300 ${i === themeIndex ? 'scale-125 ring-1 ring-white/20' : 'opacity-40 hover:opacity-70'}`}
+            className={`w-3.5 h-3.5 rounded-full ${t.dot} transition-all duration-300 ${i === themeIndex ? 'scale-125 ring-1 ring-white/20' : 'opacity-40 hover:opacity-70'}`}
             aria-label={t.name}
           />
         ))}
