@@ -33,7 +33,7 @@ export default function App() {
 
   useEffect(() => {
     function check() {
-      setIsDesktop(window.innerWidth >= 768)
+      setIsDesktop(window.innerWidth >= 1024)
     }
     check()
     window.addEventListener('resize', check)

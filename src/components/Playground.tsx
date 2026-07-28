@@ -335,11 +335,11 @@ export default function Playground() {
       onKeyDown={handleKeyDown}
       className={`min-h-screen ${theme.bg} ${theme.text} font-mono flex flex-col items-center justify-start pt-24 p-8 outline-none select-none cursor-text transition-colors duration-300`}
     >
-      <div className={`text-[45px] tracking-[0.4em] uppercase mb-12 ${theme.dim} transition-colors duration-300`}>
+      <div className={`text-[34px] tracking-[0.4em] uppercase mb-10 ${theme.dim} transition-colors duration-300`}>
         laju-type (en)
       </div>
 
-      <div className={`${theme.muted} text-lg tabular-nums mb-6 transition-colors duration-300`}>
+      <div className={`${theme.muted} text-sm tabular-nums mb-6 transition-colors duration-300`}>
         {String(Math.floor(timeLeft / 60)).padStart(2, '0')}:{String(timeLeft % 60).padStart(2, '0')}
       </div>
 
@@ -389,16 +389,16 @@ export default function Playground() {
       {status !== 'idle' && <div className="mb-8" />}
 
       {status !== 'finished' ? (
-        <div className="max-w-5xl w-full px-4 mb-8">
+        <div className="max-w-[750px] w-full px-4 mb-8">
           {rows.map((row, ri) => (
-            <div key={ri} className="flex justify-center text-4xl leading-[2.5]">
+            <div key={ri} className="flex justify-center text-[26px] leading-[2.5]">
               {row.map(({ word, index }) => renderWord(word, index))}
             </div>
           ))}
         </div>
       ) : (
         <div className="text-center mb-8">
-          <div className={`text-[110px] font-light ${theme.accent} mb-1 transition-colors duration-300`}>{wpm}</div>
+          <div className={`text-[80px] font-light ${theme.accent} mb-1 transition-colors duration-300`}>{wpm}</div>
           <div className={`${theme.muted} text-sm mb-6 transition-colors duration-300`}>wpm</div>
           <div className={`${theme.subtle} text-sm transition-colors duration-300`}>{accuracy}% accuracy</div>
           {mode === 'errors' && (
@@ -426,14 +426,14 @@ export default function Playground() {
         </div>
       )}
 
-      <div className="fixed left-8 top-1/2 -translate-y-1/2 flex flex-col gap-8">
+      <div className="fixed left-8 top-1/2 -translate-y-1/2 max-[1365px]:fixed max-[1365px]:bottom-20 max-[1365px]:left-1/2 max-[1365px]:-translate-x-1/2 max-[1365px]:translate-y-0 max-[1365px]:flex-row flex flex-col gap-8">
         <button onClick={() => navigate('/')} className="group flex items-center gap-3 text-left">
           <span className={`w-4 h-4 rounded-full transition-all duration-300 scale-125 ring-1 ring-white/30 group-hover:scale-150 group-hover:ring-2 group-active:scale-75 ${theme.accent}`} />
-          <span className={`max-lg:hidden lg:block text-[16px] uppercase tracking-widest leading-none transition-all duration-300 group-hover:tracking-[0.15em] group-active:tracking-normal ${theme.accent}`}>english</span>
+          <span className={`max-[1045px]:hidden [1045px]:block text-[16px] uppercase tracking-widest leading-none transition-all duration-300 group-hover:tracking-[0.15em] group-active:tracking-normal ${theme.accent}`}>english</span>
         </button>
         <button onClick={() => navigate('/bahasa')} className="group flex items-center gap-3 text-left">
           <span className={`w-4 h-4 rounded-full transition-all duration-300 opacity-40 group-hover:opacity-100 group-hover:scale-150 group-active:scale-75 ${theme.dot}`} />
-          <span className={`max-lg:hidden lg:block text-[16px] uppercase tracking-widest leading-none transition-all duration-300 group-hover:opacity-100 group-hover:tracking-[0.15em] group-active:tracking-normal ${theme.muted}`}>bahasa</span>
+          <span className={`max-[1045px]:hidden [1045px]:block text-[16px] uppercase tracking-widest leading-none transition-all duration-300 group-hover:opacity-100 group-hover:tracking-[0.15em] group-active:tracking-normal ${theme.muted}`}>bahasa</span>
         </button>
       </div>
 
